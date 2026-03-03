@@ -8,14 +8,14 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
 {
     internal class Program
     {
-        static Random rnd = new Random();
+        static Random rnd = new Random();//рандом
 
         // Характеристики игрока
         static int hp, maxHp, gold, potions, arrows;
 
         // Урон оружия
-        static int swordDamageMin = 8, swordDamageMax = 14;
-
+        static int swordDamageMin = 8, swordDamageMax = 12;
+        // глобальные переменные это
         static void Main()
         {
             InitializeGame();
@@ -30,7 +30,10 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
             potions = 2;
             arrows = 5;
 
-            Console.WriteLine("Добро пожаловать в //!Приключения Витька на районе!//");
+            Console.WriteLine("Добро пожаловать в $|!Приключения Витька на районе!|$");
+            Console.WriteLine("Предыстория:");
+            Console.WriteLine("Молодой Виталий с Москвы собирается стать самым свеговым репером на всем пространстве снг.");
+            Console.WriteLine("Ради достижения своей цели он летит в город реперов Уфу, но самолет раZбивается и он приземляется в воркуте.");
         }
 
         static void StartGame()
@@ -55,11 +58,11 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
         {
             Console.WriteLine("Перед вами три загадочные улицы:");
             Console.WriteLine("1 — Куда мужики не ходят");
-            Console.WriteLine("2 — Мидовая");
-            Console.WriteLine("3 — Запрещенная на территории рф");
+            Console.WriteLine("2 — Не 1 и не 3");
+            Console.WriteLine("3 — Очень не левая");
             Console.Write("Выберите подворотню: ");
 
-            Console.ReadLine(); // выбор влияет только на сюжетно-логический момент
+            Console.ReadLine();
 
             ProcessRoom();
         }
@@ -83,25 +86,33 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
 
         static void FightMonster(int monsterHP, int monsterAttack)
         {
+            Console.WriteLine("**********************************************");
             Console.WriteLine($"Бомж. HP: {monsterHP}, Атака: {monsterAttack}");
+            Console.WriteLine("**********************************************");
 
             while (monsterHP > 0 && hp > 0)
             {
+                Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                 Console.WriteLine("1 — Заточка | 2 — Рогатка | 3 — Балтика 0");
+                Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                 string choice = Console.ReadLine();
 
                 if (choice == "1")
                 {
                     int dmg = rnd.Next(swordDamageMin, swordDamageMax + 1);
                     monsterHP -= dmg;
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                     Console.WriteLine($"Урон заточкой в почку: {dmg}");
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                 }
                 else if (choice == "2" && arrows > 0)
                 {
                     arrows--;
                     int dmg = rnd.Next(15, 26);
                     monsterHP -= dmg;
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                     Console.WriteLine($"Урон рагаткой в глаз: {dmg}");
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                 }
                 else if (choice == "3")
                 {
@@ -112,7 +123,9 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
                 if (monsterHP > 0)
                 {
                     hp -= monsterAttack;
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                     Console.WriteLine($"Бомж нанес {monsterAttack} урона");
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
                 }
             }
 
@@ -174,15 +187,19 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
                 Console.WriteLine("Вас обругала бабка. Максимальное здоровье уменьшено");
                 Console.WriteLine("***************************************************");
             }
-
+            Console.WriteLine("******************");
             Console.WriteLine("Получено 15 рублев");
+            Console.WriteLine("******************");
         }
 
         static void VisitMerchant()
         {
+            Console.WriteLine("***************************");
             Console.WriteLine("Тетя зина продавец:");
+            Console.WriteLine("");
             Console.WriteLine("1 — Балтика 0 (10 робуксов)");
             Console.WriteLine("2 — 3 камешка (5 робуксов)");
+            Console.WriteLine("***************************");
 
             string choice = Console.ReadLine();
 
@@ -225,16 +242,22 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
 
         static void MysteryEvent()
         {
+            Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             Console.WriteLine("Гопники спросили с тебя: сколько будет 2 + 2?");
+            Console.WriteLine("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             if (Console.ReadLine() == "4")
             {
                 gold += 10;
+                Console.WriteLine("*******************************************");
                 Console.WriteLine("Маленький молодец. Отгопстопленно 10 рублев");
+                Console.WriteLine("*******************************************");
             }
             else
             {
                 hp -= 5;
+                Console.WriteLine("**********************************************************");
                 Console.WriteLine("Ты неумеха. Нож в печень никто не вечен - 5  жизненных сил");
+                Console.WriteLine("**********************************************************");
             }
         }
 
@@ -244,7 +267,9 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
             {
                 potions--;
                 hp = Math.Min(maxHp, hp + 30);
+                Console.WriteLine("*************************");
                 Console.WriteLine("Вдохновение восстановлено");
+                Console.WriteLine("*************************");
             }
         }
 
@@ -257,8 +282,9 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
         {
             int bossHP = 50;
             int turn = 0;
-
-            Console.WriteLine("\nВалера");
+            Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!");
+            Console.WriteLine("Валерий Боссович Босов");
+            Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!");
 
             while (bossHP > 0 && hp > 0)
             {
@@ -270,7 +296,9 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
                 if (turn % 3 == 0 && rnd.Next(3) == 0)
                 {
                     bossHP += 5;
+                    Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!");
                     Console.WriteLine("Валера бахнул балтики 0, и восстановил 5 жизненных сил");
+                    Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!");
                 }
 
                 int bossDmg = rnd.Next(8, 15);
@@ -278,8 +306,9 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
                     bossDmg *= 2;
 
                 hp -= bossDmg;
-
-                Console.WriteLine($"Вы замахнулись на {dmg} урона, Валера плюнул {bossDmg}");
+                Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*");
+                Console.WriteLine($"Вы замахнулись на {dmg} урона, Валера пнул в ответ {bossDmg} урона");
+                Console.WriteLine("*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*1*!*!*!*!*");
             }
 
             EndGame(hp > 0);
@@ -287,7 +316,7 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
 
         static void EndGame(bool isWin)
         {
-            Console.WriteLine(isWin ? "\nВитек выжил на районе, и исполнил свою мечту став лучшим репером в мире" : "\nВитек помер на районе, так и не исполнив свою мечту, писать реп");
+            Console.WriteLine(isWin ? "Витек выжил на районе, и исполнил свою мечту став лучшим репером в мире" : "Витек помер на районе, так и не исполнив свою мечту, писать реп");
         }
     }
 }
