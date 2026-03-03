@@ -222,7 +222,6 @@ namespace GigachadRPGTumbaUmbaSuperPro3000
             gold -= 10;
             swordDamageMin += 5;
             swordDamageMax += 5;
-            hp = Math.Min(maxHp, hp + 20);
             Console.WriteLine("************************************************************");
             Console.WriteLine("Витька получил вдохновение. Некоторые показатели увеличились");
             Console.WriteLine("************************************************************");
